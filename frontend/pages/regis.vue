@@ -14,34 +14,34 @@
                             <v-form @submit.prevent="saveMember">
                                 <v-row>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อ" v-model="form.fname" :error-messages="error.fname" rounded="xl" variant="outlined"></v-text-field>
+                                        <v-text-field label="ชื่อ" v-model="form.fname" :error-messages="error.fname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="xl" variant="outlined"></v-text-field>
+                                        <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="xl" variant="outlined" prepend-inner-icon="mdi-email"></v-text-field>
+                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-inner-icon="mdi-email"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="xl" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="xl" variant="outlined" prepend-inner-icon="mdi-lock" :append-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ยืนยันรหัสผ่าน" v-model="conP" :error-messages="error.conP" rounded="xl" variant="outlined" prepend-inner-icon="mdi-lock" :append-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
+                                        <v-text-field label="ยืนยันรหัสผ่าน" v-model="conP" :error-messages="error.conP" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="xl" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-file-input label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" rounded="xl" variant="outlined" prepend-icon="" accept=".jpg , .png" hint="รองรับเฉพาะไฟล์ PNG หรือ JPG" persistent-hint></v-file-input>
+                                        <v-file-input label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" rounded="lg" variant="outlined" prepend-icon="" accept=".jpg , .png" hint="รองรับเฉพาะไฟล์ PNG หรือ JPG" persistent-hint></v-file-input>
                                     </v-col>
                                 </v-row>
                                 <v-row>
                                     <v-col cols="12" md="12">
                                         <center>
-                                            <v-btn class="text-center text-white btn-style" size="large" type="submit" append-icon="mdi-arrow-right" color="error">สมัครสมาชิก</v-btn>
+                                            <v-btn class="text-center text-white btn-style" size="large" type="submit" append-inner-icon="mdi-arrow-right" color="error">สมัครสมาชิก</v-btn>
                                         </center>
                                     </v-col>
                                 </v-row>

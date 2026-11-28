@@ -19,7 +19,7 @@
                                 <v-chip size="x-large" variant="flat" elevation="3" color="white" class="mb-6">
                                     <v-icon icon="mdi-circle" color="success" size="small" class="blink mx-2"></v-icon>
                                     <div class="text-title-large text-black font-weight-bold mx-2">{{ time }}</div>
-                                    <div class="text-body-medium text-medium-emphasis font-weight-bold mx-2">{{ date }}</div>
+                                    <div class="text-body-medium text-grey text-medium-emphasis mx-2">{{ date }}</div>
                                 </v-chip>
                             </ClientOnly>
                             <v-card rounded="xl" variant="outlined" color="#647687" class="pa-6 bg-white d-none d-md-block" elevation="3">
@@ -42,13 +42,13 @@
                         <v-form @submit.prevent="login">
                             <v-row>
                                 <v-col cols="12" md="12">
-                                    <v-text-field label="ชื่อผู้ใช้งาน" v-model="username"  rounded="xl" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                    <v-text-field label="ชื่อผู้ใช้งาน" v-model="username"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
                                 </v-col>
                                 <v-col cols="12" md="12">
-                                    <v-text-field label="รหัสผ่าน" v-model="password"  rounded="xl" variant="outlined" prepend-inner-icon="mdi-lock" :append-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                    <v-text-field label="รหัสผ่าน" v-model="password"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                 </v-col>
                                 <v-col cols="12" md="12">
-                                    <v-select label="ประเภทสมาชิก" v-model="role"  rounded="xl" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                    <v-select label="ประเภทสมาชิก" v-model="role"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
                                 </v-col>
                                 <v-col cols="12" md="12">
                                     <v-checkbox label="จดจำฉัน" v-model="remember" variant="outlined" hide-details density="compact"></v-checkbox>
@@ -57,7 +57,7 @@
                             <v-row>
                                 <v-col cols="12" md="12">
                                     <center>
-                                        <v-btn class="text-center text-white btn-style" block size="large" append-icon="mdi-arrow-right" type="submit" color="error">เข้าสู่ระบบ</v-btn>
+                                        <v-btn class="text-center text-white btn-style" block size="large" append-inner-icon="mdi-arrow-right" type="submit" color="error">เข้าสู่ระบบ</v-btn>
                                     </center>
                                 </v-col>
                             </v-row>
