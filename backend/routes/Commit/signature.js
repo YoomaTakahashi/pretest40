@@ -1,6 +1,6 @@
 const express = require('express')
 const path = require('path')
-const uploadDir = path.join(__dirname,'../../uploads/document')
+const uploadDir = path.join(__dirname,'../../uploads/signature')
 const db = require('../../db')
 const fs = require('fs')
 const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
@@ -18,11 +18,11 @@ router.post('/save/:id_eva',verifyToken,requireRole('กรรมการปร
         const filename = Date.now() + path.extname(file.name)
         await file.mv(path.join(uploadDir,filename))
         await db.query(`update tb_commit set signature=? where id_member=? and id_eva=?`,[filename,id_member,id_eva])
-        const [sumCommit] = await db.query(`select * from tb_commit where status_commit=? and signature!='${null}' and id_member=? and id_eva=?`['y',id_member,id_eva])
+        const [sumCommit] = await db.query(`select id_commit from tb_commit where status_commit=? and signature!='${null}'  and id_eva=?`,['y', id_eva])
         if(sumCommit.length === 3){
-            await db.query(`update tb_eva set status_eva=? and id_eva=?`,[3,id_eva])
+            await db.query(`update tb_eva set status_eva=? where id_eva=?`,[3,id_eva])
         }
-        res.json({rows,message:"save success"})
+        res.json({message:"save success"})
     } catch (error) {
         console.error("Error save",error);
         res.status(500).json({message:"Error save"})
@@ -34,14 +34,15 @@ router.delete('/delete/:id_eva',verifyToken,requireRole('กรรมการ�
         const id_eva = req.params.id_eva
         const id_member = req.user.id_member
         const [[d]] = await db.query(`select signature from tb_commit where id_member=? and id_eva=?`,[id_member,id_eva])
-        const fp = path.join(uploadDir,d.signature)
+        
         if(d.signature){
+            const fp = path.join(uploadDir,d.signature)
             if(fs.existsSync(fp)){
             fs.unlinkSync(fp)
             }
         }
         await db.query(`update tb_commit set signature=? where id_member=? and id_eva=?`,[null,id_member,id_eva])
-        res.json({rows,message:"delete success"})
+        res.json({message:"delete success"})
         
     } catch (error) {
         console.error("Error delete",error);
@@ -54,7 +55,7 @@ router.get('/show/:id_eva',verifyToken,requireRole('กรรมการปร�
     try {
         const id_member = req.user.id_member
         const id_eva =  req.params.id_eva
-        const [rows] = await db.query(`select signature from tb_commit where id_member=? and id_eva=? `)
+        const [rows] = await db.query(`select signature from tb_commit where id_member=? and id_eva=? `,[id_member,id_eva])
         res.json(rows[0])
         
     } catch (error) {
