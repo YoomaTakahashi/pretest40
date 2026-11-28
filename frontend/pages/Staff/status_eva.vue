@@ -6,7 +6,7 @@
                     <page-header title="สถานะการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-progress-check" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">สถานะการประเมินของผู้รับการประเมิน</span>
+                            <v-icon icon="mdi-progress-check" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">สถานะการประเมินของผู้รับการประเมิน</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>
@@ -26,7 +26,7 @@
                                     <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                     <td class="text-center">รอบการประเมินที่:{{ items.round_sys }} / ปี:{{ items.year_sys }}</td>
                                     <td class="text-center">{{ formatDate(items.day_eva) }}</td>
-                                    <td class="text-center"><v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn></td>
+                                    <td class="text-center"><v-btn class="ma-2" :prepend-icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn></td>
                                     <!-- <td class="text-center">
                                         <center>
                                             <v-btn class="ma-2" rounded="circle" icon="mdi-magnify" @click="go(items.id_eva)" size="small" color="info" variant="tonal"></v-btn>

@@ -17,7 +17,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
 
 router.put('/update/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_eva} = req.body
+        const {id_eva} = req.params
         const {id_member,id_sys,day_eva} = req.body
         const [rows] = await db.query(`update tb_eva set id_member=?,id_sys=?,day_eva=? where id_eva=?`,[id_member,id_sys,day_eva,id_eva])
         res.json({rows,message:"update success"})
@@ -30,7 +30,7 @@ router.put('/update/:id_eva',verifyToken,requireRole('ฝ่ายบุคล�
 
 router.delete('/delete/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_eva} = req.body
+        const {id_eva} = req.params
         const [rows] = await db.query(`delete from tb_eva where id_eva=?`,[id_eva])
         res.json({rows,message:"delete success"})
         

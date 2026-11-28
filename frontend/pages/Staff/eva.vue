@@ -7,7 +7,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="d-flex align-center">
-                                <v-avatar color="#647687" class="mx-3" :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'"></v-avatar>
+                                <v-avatar color="#647687" class="ma-3" :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'"></v-avatar>
                                 <div class="text-center font-weight-bold text-title-large">{{ form.id_eva ? 'แก้ไขข้อมูลแบบประเมิน':'เพิ่มข้อมูลแบบประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -38,7 +38,7 @@
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-file-document" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">แบบประเมิน</span>
+                            <v-icon icon="mdi-file-document" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">แบบประเมิน</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>

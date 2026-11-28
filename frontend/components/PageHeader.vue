@@ -1,5 +1,5 @@
 <template>
-    <v-card :color="color" rounded="xl" class="pa-6 mb-6" hover-elevation="5" elevation="3">
+    <v-card :color="color" rounded="xl" class="pa-6 mb-6 no-p" hover-elevation="5" elevation="3">
         <div class="d-flex align-center">
             <v-icon :icon="icon" size="40" class="me-4"></v-icon>
             <div>

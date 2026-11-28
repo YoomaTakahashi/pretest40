@@ -9,7 +9,7 @@
             <v-btn variant="text" @click="logout" icon="mdi-logout"></v-btn>
         </v-app-bar>
 
-        <v-navigation-drawer app color="#404040" v-model="drawer" width="260" :temporary="isMobile" :permanent="!isMobile">
+        <v-navigation-drawer class="no-p" app color="#404040" v-model="drawer" width="260" :temporary="isMobile" :permanent="!isMobile">
             <v-list density="comfortable">
                 <v-list-item>
                     <v-list-item-title class="font-weight-bold">NTC EVALUATION SYSTEM</v-list-item-title>
@@ -65,7 +65,7 @@ const roles: Record<string,[string,string][]> = {
     'ฝ่ายบุคลากร':[
         ['หน้าหลัก','/Staff/'],
         ['จัดการผู้รับการประเมินผล','/Staff/Manage_eva'],
-        ['จัดการกรรมการประเมิน','/Staff/Manange_commit'],
+        ['จัดการกรรมการประเมิน','/Staff/manage_commit'],
         ['จัดการหัวข้อการประเมิน','/Staff/Topic'],
         ['จัดการตัวชี้วัดการประเมิน','/Staff/Indicate'],
         ['จัดการรอบการประเมิน','/Staff/Round'],
@@ -124,6 +124,8 @@ const bg = (role:string)=>{
 
 <style>
 @media print{
+
+
     .v-main:has(.print-full){
         padding: 0 !important;
     }
@@ -141,11 +143,11 @@ const bg = (role:string)=>{
     .print-full .v-card{
         box-shadow: none !important;
         border-radius: 0px !important;
-        width: 100%;
+        width: 100% !important;
     }
 
-    .print-full .v-table{
-        width: 100%;
+    .print-full table{
+        width: 100% !important;
     }
 }
 
@@ -153,6 +155,11 @@ const bg = (role:string)=>{
 
 <style scoped>
 @media print {
+    td,th{
+        color: black !important;
+        border: black !important;
+    }
+
     .v-app-bar,.v-btn,.no-p{
         display: none !important;
         margin:  0 !important;

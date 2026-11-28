@@ -1,6 +1,6 @@
 <template>
     <v-container>
-        <PageHeader title="ผลการประเมินตนเอง" subtitle="คะแนนที่ประเมินและเปิดดูไฟล์" icon="mdi-account-school" color="#7d0c14"></PageHeader>
+        <PageHeader title="ผลการประเมินตนเอง" subtitle="คะแนนที่ประเมินและเปิดดูไฟล์" icon="mdi-account-school"></PageHeader>
 
         <v-form v-if="user.status_eva === 2 || user.status_eva === 3">
             <v-card rounded="xl" elevation="4" class="pa-4">
@@ -45,7 +45,7 @@
         <v-alert color="warning" type="warning" v-else-if="user.status_eva === 1" variant="tonal" rounded="xl">ยังไม่ได้ประเมินตนเอง</v-alert>
         <v-alert color="error" type="error" v-else variant="tonal" rounded="xl">ไม่มีแบบประเมิน</v-alert>
         <div class="text-center mt-6">
-            <v-btn color="blue-grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Evaluatee/Check_score">ย้อนกลับ</v-btn>
+            <v-btn color="blue-grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Staff/score_evaList">ย้อนกลับ</v-btn>
         </div>
     </v-container>
 </template>

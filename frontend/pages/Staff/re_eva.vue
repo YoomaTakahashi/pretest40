@@ -3,10 +3,10 @@
         <v-container class="print-full">
             <v-row justify="center" >
                 <v-col cols="12" md="12">
-                    <page-header title="รายงานผู้รับการประเมิน" subtitle="ออกเอกสารรายงานรายชื่อผู้รับการประเมิน" icon="mdi-account-school" class="no-p"></page-header>
-                    <v-card class="mt-3 no-p" rounded="xl" elevation="3">
+                    <page-header title="รายงานผู้รับการประเมิน" subtitle="ออกเอกสารรายงานรายชื่อผู้รับการประเมิน" icon="mdi-account-school" class=""></page-header>
+                    <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-account-school" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
+                            <v-icon icon="mdi-account-school" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
                         </div>
                         <v-table hover>
                             <thead>
@@ -194,6 +194,8 @@ onMounted(fetch)
 
 <style>
 @media print{
+
+
     .v-main:has(.print-full){
         padding: 0 !important;
     }
@@ -211,11 +213,11 @@ onMounted(fetch)
     .print-full .v-card{
         box-shadow: none !important;
         border-radius: 0px !important;
-        width: 100%;
+        width: 100% !important;
     }
 
-    .print-full .v-table{
-        width: 100%;
+    .print-full table{
+        width: 100% !important;
     }
 }
 
@@ -223,6 +225,11 @@ onMounted(fetch)
 
 <style scoped>
 @media print {
+    tr,th{
+        color: black !important;
+        border: black !important;
+    }
+
     .v-app-bar,.v-btn,.no-p{
         display: none !important;
         margin:  0 !important;
