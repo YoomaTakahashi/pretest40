@@ -1,7 +1,7 @@
 <template>
     <v-app class="bg-style">
         <v-container>
-            <v-row justify="center" align="center">
+            <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="จัดการกรรมการประเมิน" subtitle="จัดการข้อมูลกรรมการประเมิน" icon="mdi-account-star"></page-header>
                     <v-card rounded="xl" elevation="3">
@@ -22,16 +22,16 @@
                                         <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-inner-icon="mdi-email"></v-text-field>
+                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-icon="mdi-email"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-icon="mdi-account-circle"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-icon="mdi-account-group" :items="typeR"></v-select>
                                     </v-col>
                                 </v-row>
                                 <v-row>
@@ -68,9 +68,9 @@
                                     <td class="text-center">{{ items.username }}</td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
-                                            <v-btn class="ma-2" icon="mdi-pencil" @click="edit(items.id_member)" size="small" color="warning" variant="tonal"></v-btn>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_member)" size="small" color="error" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-pencil" @click="edit(items.id_member)" size="small" color="warning" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-delete" @click="del(items.id_member)" size="small" color="error" variant="tonal"></v-btn>
                                         </center>
                                     </td>
                                 </tr>

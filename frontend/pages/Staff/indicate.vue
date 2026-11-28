@@ -1,7 +1,7 @@
 <template>
     <v-app class="bg-style">
         <v-container>
-            <v-row justify="center" align="center">
+            <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="จัดการตัวชี้วัดการประเมิน" subtitle="จัดการข้อมูลตัวชี้วัดการประเมิน" icon="mdi-chart-box-outline"></page-header>
                     <v-card rounded="xl" elevation="3">
@@ -69,8 +69,8 @@
                                     <td class="text-center">{{ items.check_indicate === 'y' ? 'มี (ตัวเลือกแบบ select)':'ไม่มี (ผู้ใช้กรอกข้อมูลเอง)' }}</td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-pencil" @click="edit(items)" size="small" color="warning" variant="tonal"></v-btn>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_indicate)" size="small" color="error" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-pencil" @click="edit(items)" size="small" color="warning" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-delete" @click="del(items.id_indicate)" size="small" color="error" variant="tonal"></v-btn>
                                         </center>
                                     </td>
                                 </tr>

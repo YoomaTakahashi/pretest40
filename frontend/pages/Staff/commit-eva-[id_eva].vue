@@ -1,7 +1,7 @@
 <template>
     <v-app class="bg-style">
         <v-container>
-            <v-row justify="center" align="center">
+            <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="เพิ่มกรรมการประเมิน" subtitle="จับคู่กรรมการทั้ง 3 คนกับแบบประเมิน" icon="mdi-account-group"></page-header>
                     <v-card rounded="xl" elevation="3" class="mb-3">
@@ -31,7 +31,7 @@
                                     <v-col cols="12" md="12">
                                         <center>
                                             <v-btn class="text-center ma-2" type="submit" prepend-icon="mdi-content-save" color="primary">บันทึก</v-btn>
-                                            <v-btn class="text-center ma-2" type="reset" prepend-icon="mdi-close" color="error" variant="tonal">ยกเลิก</v-btn>
+                                            <v-btn class="text-center ma-2" prepend-icon="mdi-arrow-left" color="#647687" variant="outlined" to="/Staff/eva">ย้อนกลับ</v-btn>
                                         </center>
                                     </v-col>
                                 </v-row>
@@ -58,7 +58,7 @@
                                     <td class="text-center">{{ items.role }}</td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_commit)" size="small" color="error" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-delete" @click="del(items.id_commit)" size="small" color="error" variant="tonal"></v-btn>
                                         </center>
                                     </td>
                                 </tr>

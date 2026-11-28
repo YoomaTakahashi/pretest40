@@ -42,13 +42,13 @@
                         <v-form @submit.prevent="login">
                             <v-row>
                                 <v-col cols="12" md="12">
-                                    <v-text-field label="ชื่อผู้ใช้งาน" v-model="username"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                    <v-text-field label="ชื่อผู้ใช้งาน" v-model="username"  rounded="lg" variant="outlined" prepend-icon="mdi-account-circle"></v-text-field>
                                 </v-col>
                                 <v-col cols="12" md="12">
-                                    <v-text-field label="รหัสผ่าน" v-model="password"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                    <v-text-field label="รหัสผ่าน" v-model="password"  rounded="lg" variant="outlined" prepend-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                 </v-col>
                                 <v-col cols="12" md="12">
-                                    <v-select label="ประเภทสมาชิก" v-model="role"  rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                    <v-select label="ประเภทสมาชิก" v-model="role"  rounded="lg" variant="outlined" prepend-icon="mdi-account-group" :items="typeR"></v-select>
                                 </v-col>
                                 <v-col cols="12" md="12">
                                     <v-checkbox label="จดจำฉัน" v-model="remember" variant="outlined" hide-details density="compact"></v-checkbox>
@@ -62,7 +62,7 @@
                                 </v-col>
                             </v-row>
                         </v-form>
-                        <p class="text-center">หากไม่มีบัญชีอยู่ <nuxt-link to="/regis" class="text-red-lighten">สมัครสมาชิก</nuxt-link></p>
+                        <p class="text-center">หากไม่มีบัญชีอยู่ <nuxt-link to="/regis" class="text-red-lighten-2">สมัครสมาชิก</nuxt-link></p>
                     </v-card>
                 </v-col>
             </v-row>
