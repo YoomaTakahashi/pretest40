@@ -50,7 +50,7 @@
                                             <!-- <td class="text-center"></td> -->
                                             <td class="text-center">
                                                 <center>
-                                                    <v-btn class="ma-2" rounded="circle" icon="mdi-eye" @click="view(result.signture)" size="small" color="info" variant="tonal"></v-btn>
+                                                    <v-btn class="ma-2" rounded="circle" icon="mdi-eye" @click="view(result.signature)" size="small" color="info" variant="tonal"></v-btn>
                                                     <v-btn class="ma-2" rounded="circle" icon="mdi-delete" @click="del()" size="small" color="error" variant="tonal"></v-btn>
                                                 </center>
                                             </td>

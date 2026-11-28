@@ -29,8 +29,8 @@
                                         <v-btn variant="outlined" @click="check(items.id_eva)" size="small" color="info" prepend-icon="mdi-eye">ตรวจสอบ</v-btn>
                                     </td>
                                     <td class="text-center">
-                                        <v-btn v-if="result.signature" variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-pen">ยืนยันผล</v-btn>
-                                        <v-btn v-else variant="outlined" @click="go(items.id_eva)" size="small" color="green" prepend-icon="mdi-check">ยืนยันผลแล้ว</v-btn>
+                                        <v-btn v-if="!result.signature" variant="outlined" @click="go(items.id_eva)" size="small" color="green" prepend-icon="mdi-check">ยืนยันผลแล้ว</v-btn>
+                                        <v-btn v-else variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-pen">ยืนยันผล</v-btn>
                                     </td>
                                 </tr>
                                 <tr>
