@@ -34,12 +34,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr v-for="(items,index) in result" :key="result.id_sys">
+                        <td class="text-center">{{ 1 }}</td>
+                        <td class="text-center">{{ items.fname }} - {{ items.lname }}</td>
+                        <td class="text-center">{{ items.round_sys }}</td>
                         <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
+                        <td class="text-center">{{ items.year_sys }}</td>
+                    </tr>
+                    <tr v-if="result.length === 0">
+                        <td colspan="12" class="text-center">ยังไม่มีรอบการประเมิน</td>
                     </tr>
                 </tbody>
             </v-table>
@@ -53,20 +56,20 @@ import { eva,api } from '~/API/base';
 
 const box = ref<any>([])
 const result =ref<any>([])
-
 const cards = [
-    {color: ' blue',icon:'mdi-file-document'},
-    {color: ' success',icon:'mdi-check-circle'},
-    {color: ' error',icon:'mdi-clock-alert'},
+    { color: 'blue', icon: 'mdi-file-document-multiple' },
+    { color: 'success', icon: 'mdi-check-circle' },
+    { color: 'error', icon: 'mdi-clock-alert' },
 ]
 
-const  status:any = {
-    1: {text:'รอการประเมินตนเอง',color:'error'},
-    2: {text:'รอกรรมการประเมิน',color:'warning'},
-    3: {text:'ประเมินสำเร็จ',color:'success'},
+// สถานะการประเมิน 1, 2, 3
+const status: any = {
+    1: { text: 'รอการประเมินตนเอง', color: 'error' },
+    2: { text: 'รอกรรมการประเมิน', color: 'warning' },
+    3: { text: 'ประเมินสำเร็จ', color: 'success' },
 }
 const fetch = async()=>{
-    const token = localStorage.getItemt('token')
+    const token = localStorage.getItem('token')
     try {
         const res = await axios.get(`${api}/dash/eva`,{headers:{Authorization:`Bearer ${token}`}})
         box.value = res.data.box
