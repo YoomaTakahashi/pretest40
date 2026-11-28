@@ -1,7 +1,7 @@
 <template>
     <v-app class="bg-style">
         <v-container>
-            <v-row justify="center" align="center">
+            <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="สถานะการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
                     <v-card class="mt-3" rounded="xl" elevation="3">
@@ -17,7 +17,7 @@
                                     <th class="text-center">รอบการประเมิน</th>
                                     <th class="text-center">วันที่ออกแบบประเมิน</th>
                                     <th class="text-center">สถานะการประเมิน</th>
-                                    <th class="text-center">รายละเอียด</th>
+                                    <!-- <th class="text-center">รายละเอียด</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -26,13 +26,12 @@
                                     <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                     <td class="text-center">รอบการประเมินที่:{{ items.round_sys }} / ปี:{{ items.year_sys }}</td>
                                     <td class="text-center">{{ formatDate(items.day_eva) }}</td>
-                                    <td class="text-center"><v-btn class="ma-2" icon="mdi-account-plus" @click="go(items.id_eva)" size="small" color="success" variant="tonal"></v-btn></td>
-                                    <td class="text-center">
+                                    <td class="text-center"><v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn></td>
+                                    <!-- <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-pencil" @click="edit(items)" size="small" color="warning" variant="tonal"></v-btn>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_eva)" size="small" color="error" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-magnify" @click="go(items.id_eva)" size="small" color="info" variant="tonal"></v-btn>
                                         </center>
-                                    </td>
+                                    </td> -->
                                 </tr>
                                 <tr>
                                     <td class="text-center text-body-medium text-medium-emphasis" colspan="12" v-if="result.length === 0">ไม่พบข้อมูล</td>
@@ -149,6 +148,18 @@ const del = async(id_eva:number)=>{
 const formatDate = (dateStr:string)=>{
     const date = new Date(dateStr)
     return date.toLocaleDateString('th-TH')
+}
+
+const bg = (status)=>{
+    if(status === 1)return 'error'
+    if(status === 2)return 'warning'
+    if(status === 3)return 'success'
+}
+
+const icon = (status)=>{
+    if(status === 1)return 'mdi-close'
+    if(status === 2)return 'mdi-clock-alert'
+    if(status === 3)return 'mdi-check-circle'
 }
 
 const go = (id_eva)=>{

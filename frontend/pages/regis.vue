@@ -5,7 +5,7 @@
                 <v-col cols="12" md="12">
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
-                            <center><v-img src="/img/logo.png" width="20" class="mt-3"></v-img></center>
+                            <center><v-img src="/img/logo.png" width="20%" class="mt-3"></v-img></center>
                             <div class="text-center font-weight-bold text-title-large">สมัครสมาชิก</div>
                             <div class="text-center font-weight-bold text-title-large text-medium-emphasis">NTC Evaluation System</div>
                         </v-card-title>
@@ -20,19 +20,19 @@
                                         <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-inner-icon="mdi-email"></v-text-field>
+                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined"prepend-inner-icon="mdi-email"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
+                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined"prepend-inner-icon="mdi-account-circle"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined"prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ยืนยันรหัสผ่าน" v-model="conP" :error-messages="error.conP" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
+                                        <v-text-field label="ยืนยันรหัสผ่าน" v-model="conP" :error-messages="error.conP" rounded="lg" variant="outlined"prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
+                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined"prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
                                     </v-col>
                                     <v-col cols="12" md="6">
                                         <v-file-input label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" rounded="lg" variant="outlined" prepend-icon="" accept=".jpg , .png" hint="รองรับเฉพาะไฟล์ PNG หรือ JPG" persistent-hint></v-file-input>
@@ -46,7 +46,7 @@
                                     </v-col>
                                 </v-row>
                             </v-form>
-                            <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten">เข้าสู่ระบบ</nuxt-link></p>
+                            <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten-2">เข้าสู่ระบบ</nuxt-link></p>
                         </v-card-text>
                     </v-card>
                 </v-col>

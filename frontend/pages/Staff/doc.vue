@@ -1,7 +1,7 @@
 <template>
     <v-app class="bg-style">
         <v-container>
-            <v-row justify="center" align="center">
+            <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="เอกสารหรือคู่มือการประเมิน" subtitle="ออกเอกสารประกอบการประเมิน" icon="mdi-file-pdf-box"></page-header>
                     <v-card rounded="xl" elevation="3">
@@ -53,10 +53,10 @@
                                     <td class="text-center">{{ index+1 }}</td>
                                     <td class="text-center">{{ items.name_doc }}</td>
                                     <td class="text-center">{{ formatDate(items.day_doc) }}</td>
-                                    <td class="text-center"><v-btn class="ma-2" icon="mdi-eye" @click="view(items.file)" size="small" color="info" variant="tonal"></v-btn></td>
+                                    <td class="text-center"><v-btn class="ma-2" rounded="circle" icon="mdi-eye" @click="view(items.file)" size="small" color="info" variant="tonal"></v-btn></td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_doc)" size="small" color="error" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" rounded="circle" icon="mdi-delete" @click="del(items.id_doc)" size="small" color="error" variant="tonal"></v-btn>
                                         </center>
                                     </td>
                                 </tr>

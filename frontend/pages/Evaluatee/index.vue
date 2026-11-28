@@ -38,7 +38,10 @@
                         <td class="text-center">{{ 1 }}</td>
                         <td class="text-center">{{ items.fname }} - {{ items.lname }}</td>
                         <td class="text-center">{{ items.round_sys }}</td>
-                        <td class="text-center"></td>
+                        <td class="text-center">
+                            <v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
+
+                        </td>
                         <td class="text-center">{{ items.year_sys }}</td>
                     </tr>
                     <tr v-if="result.length === 0">
@@ -78,6 +81,18 @@ const fetch = async()=>{
     } catch (error) {
         console.error('ERror get',error)
     }
+}
+
+const bg = (status:any)=>{
+    if(status === 1)return 'error'
+    if(status === 2)return 'warning'
+    if(status === 3)return 'success'
+}
+
+const icon = (status:any)=>{
+    if(status === 1)return 'mdi-close'
+    if(status === 2)return 'mdi-clock-alert'
+    if(status === 3)return 'mdi-check-circle'
 }
 onMounted(fetch)
 </script>

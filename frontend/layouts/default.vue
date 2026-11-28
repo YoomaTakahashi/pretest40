@@ -33,7 +33,7 @@
             
         </v-navigation-drawer>
 
-        <v-main>
+        <v-main class="print-full">
             <v-container fluid class="py-2">
                 <slot></slot>
             </v-container>
@@ -121,6 +121,35 @@ const bg = (role:string)=>{
     if(role === 'ผู้รับการประเมินผล')return '#7d0c14'
 }
 </script>
+
+<style>
+@media print{
+    .v-main:has(.print-full){
+        padding: 0 !important;
+    }
+
+    .v-main:has(.print-full) > .v-container{
+        padding: 0 !important;
+    }
+
+    .print-full{
+        padding: 0 !important;
+        max-width: none !important;
+        
+    }
+
+    .print-full .v-card{
+        box-shadow: none !important;
+        border-radius: 0px !important;
+        width: 100%;
+    }
+
+    .print-full .v-table{
+        width: 100%;
+    }
+}
+
+</style>
 
 <style scoped>
 @media print {
