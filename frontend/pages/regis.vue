@@ -14,7 +14,7 @@
                             <v-form @submit.prevent="saveMember">
                                 <v-row>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อ" v-model="form.fname" :error-messages="error.fname" rounded="xl" variant="outlined"></v-text-field>
+                                        <v-text-field label="ชื่อ" v-model="form.fname" :error-messages="error.fname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
                                         <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="xl" variant="outlined"></v-text-field>

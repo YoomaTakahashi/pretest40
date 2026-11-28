@@ -48,7 +48,7 @@ const saveMember = async()=>{
     const token = localStorage.getItem('token')
     if(!validate())return
     try {
-        await axios.post(`${api}/auth/change`,form.value,{headers:{Authorization:`Bearer ${token}`}})
+        await axios.put(`${api}/auth/change`,form.value,{headers:{Authorization:`Bearer ${token}`}})
         alert('ดำเนินการสำเร็จ')
         navigateTo('/Evaluatee')
     } catch (error) {
