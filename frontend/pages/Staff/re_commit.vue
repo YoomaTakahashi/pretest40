@@ -3,10 +3,10 @@
         <v-container class="print-full">
             <v-row justify="center" >
                 <v-col cols="12" md="12">
-                    <page-header title="รายงานกรรมการประเมิน" subtitle="ออกเอกสารรายงานรายชื่อกรรมการประเมิน" icon="mdi-account-star" class="no-p"></page-header>
-                    <v-card class="mt-3 no-p" rounded="xl" elevation="3">
+                    <page-header title="รายงานกรรมการประเมิน" subtitle="ออกเอกสารรายงานรายชื่อกรรมการประเมิน" icon="mdi-account-star"></page-header>
+                    <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-account-star" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">กรรมการประเมิน</span>
+                            <v-icon icon="mdi-account-star" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">กรรมการประเมิน</span>
                         </div>
                         <v-table hover>
                             <thead>
@@ -211,11 +211,11 @@ onMounted(fetch)
     .print-full .v-card{
         box-shadow: none !important;
         border-radius: 0px !important;
-        width: 100%;
+        width: 100% !important;
     }
 
     .print-full .v-table{
-        width: 100%;
+        width: 100% !important;
     }
 }
 

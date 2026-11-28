@@ -39,7 +39,7 @@
                         </div>
                         <div class="text-medium-emphasis">กรุณาเข้าสู่ระบบเพื่อใช้</div>
                         <v-alert density="compact" variant="tonal" type="error" class="my-4 shake" v-if="error">{{ error }}</v-alert>
-                        <v-form @submit.prevent="login">
+                        <v-form @submit.prevent="login" class="mt-3">
                             <v-row>
                                 <v-col cols="12" md="12">
                                     <v-text-field label="ชื่อผู้ใช้งาน" v-model="username"  rounded="lg" variant="outlined"prepend-inner-icon="mdi-account-circle"></v-text-field>

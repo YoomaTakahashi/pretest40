@@ -6,7 +6,7 @@
                     <page-header title="ผลการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบผลการประเมินของผู้รับการประเมิน" icon="mdi-clipboard-check"></page-header>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-clipboard-check" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">ผลการประเมินของผู้รับการประเมิน</span>
+                            <v-icon icon="mdi-clipboard-check" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">ผลการประเมินของผู้รับการประเมิน</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>

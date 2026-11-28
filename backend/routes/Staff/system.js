@@ -17,7 +17,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
 
 router.put('/update/:id_sys',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_sys} = req.body
+        const {id_sys} = req.params
         const {day_open,day_out,round_sys,year_sys,status_sys} = req.body
         const [rows] = await db.query(`update tb_system set day_open=?,day_out=?,round_sys=?,year_sys=?,status_sys=? where id_sys=?`,[day_open,day_out,round_sys,year_sys,status_sys,id_sys])
         res.json({rows,message:"update success"})
@@ -30,7 +30,7 @@ router.put('/update/:id_sys',verifyToken,requireRole('ฝ่ายบุคล�
 
 router.delete('/delete/:id_sys',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_sys} = req.body
+        const {id_sys} = req.params
         const [rows] = await db.query(`delete from tb_system where id_sys=?`,[id_sys])
         res.json({rows,message:"delete success"})
         

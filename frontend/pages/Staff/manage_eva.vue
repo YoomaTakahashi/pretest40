@@ -4,10 +4,13 @@
             <v-row justify="center" >
                 <v-col cols="12" md="12">
                     <page-header title="จัดการผู้รับการประเมิน" subtitle="จัดการข้อมูลผู้รับการประเมิน" icon="mdi-account-school"></page-header>
+
+                    <v-alert v-if="danger" type="error" density="compact" class="my-4" variant="tonal">{{ danger }}</v-alert>
+
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="d-flex align-center">
-                                <v-avatar color="#647687" class="mx-3" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'"></v-avatar>
+                                <v-avatar color="#647687" class="ma-3" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'"></v-avatar>
                                 <div class="text-center font-weight-bold text-title-large">{{ form.id_member ? 'แก้ไขข้อมูลผู้รับการประเมินผล':'เพิ่มข้อมูลผู้รับการประเมินผล' }}</div>
                             </div>
                         </v-card-title>
@@ -22,16 +25,16 @@
                                         <v-text-field label="นามสกุล" v-model="form.lname" :error-messages="error.lname" rounded="lg" variant="outlined"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-icon="mdi-email"></v-text-field>
+                                        <v-text-field label="อีเมล" v-model="form.email" :error-messages="error.email" rounded="lg" variant="outlined" prepend-inner-icon="mdi-email"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="6">
-                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-icon="mdi-account-circle"></v-text-field>
+                                        <v-text-field label="ชื่อผู้ใช้งาน" v-model="form.username" :error-messages="error.username" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-circle"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                                        <v-text-field label="รหัสผ่าน" v-model="form.password" :error-messages="error.password" rounded="lg" variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
                                     </v-col>
                                     <v-col cols="12" md="12">
-                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-icon="mdi-account-group" :items="typeR"></v-select>
+                                        <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" rounded="lg" variant="outlined" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
                                     </v-col>
                                 </v-row>
                                 <v-row>
@@ -47,7 +50,7 @@
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-account-school" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
+                            <v-icon icon="mdi-account-school" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>
@@ -57,6 +60,7 @@
                                     <th class="text-center">ชื่อ-สกุล</th>
                                     <th class="text-center">อีเมล</th>
                                     <th class="text-center">ชื่อผู้ใช้งาน</th>
+                                    <th class="text-center">สถานะการเปลี่ยนรหัสผ่าน</th>
                                     <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
@@ -66,6 +70,7 @@
                                     <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                     <td class="text-center">{{ items.email }}</td>
                                     <td class="text-center">{{ items.username }}</td>
+                                    <td class="text-center"><v-btn class="ma-2" :prepend-icon="icon(items.statusPw)" size="small" :color="bg(items.statusPw)" variant="tonal">{{ items.statusPw === 'y' ? 'เปลี่ยนรหัสสำเร็จ':'รอการเปลี่ยนรหัส' }}</v-btn></td>
                                     <td class="text-center">
                                         <center>
                                             <v-btn class="ma-2" rounded="circle" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
@@ -92,6 +97,7 @@ import { api, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
 const error = ref<Record<string,string>>({})
+const danger = ref('')
 const pic_user = ref<File | null>(null)
 const show = ref(false)
 const dataResult = ref([])
@@ -165,8 +171,10 @@ const saveMember = async()=>{
         alert('ดำเนินการสำเร็จ')
         await fetch()
         await reset()
-    } catch (error) {
-        console.error("Error save",error);
+        danger.value = ''
+    } catch (err:any) {
+        console.error("Error save",err);
+        danger.value = err.response?.data?.message || 'จัดการข้อมูลไม่สำเร็จ'
         
     }
 }
@@ -229,6 +237,17 @@ const del = async(id_member:number)=>{
         console.error("Error reset",error);
     }
 
+}
+
+
+const bg = (status)=>{
+    if(status === 'n')return 'error'
+    if(status === 'y')return 'success'
+}
+
+const icon = (status)=>{
+    if(status === 'n')return 'mdi-close'
+    if(status === 'y')return 'mdi-check-circle'
 }
 
 onMounted(fetch)

@@ -8,6 +8,9 @@ const router = express.Router()
 router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {fname,lname,email,username,password,role} = req.body
+        if(!password){
+            return res.status(400).json({message:"กรุณากรอกรหัสผ่านเมื่อบันทึก"})
+        }
         const hash = await bc.hash(password,10)
         const [rows] = await db.query(`insert into tb_member(fname,lname,email,username,password,role,statusPw) values(?,?,?,?,?,?,'n')`,[fname,lname,email,username,hash,role])
         res.json({rows,message:"save success"})
@@ -19,7 +22,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
 
 router.put('/update/:id_member',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_member} = req.body
+        const {id_member} = req.params
         const {fname,lname,email,username,password,role} = req.body
         if(password && password.trim()){
             const hash = await bc.hash(password,10)
@@ -38,7 +41,7 @@ router.put('/update/:id_member',verifyToken,requireRole('ฝ่ายบุค�
 
 router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_member} = req.body
+        const {id_member} = req.params
         const [rows] = await db.query(`select role from tb_member where id_member =?`,[id_member])
         const m = rows[0]
         if(m.role === 'ฝ่ายบุคลากร'){
@@ -48,7 +51,7 @@ router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุค�
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'
         for (let i = 0; i < 8; i++)tempPw += chars[crypto.randomInt(chars.length)]
         const hash = await bc.hash(tempPw,10)
-        await db.query(`update tb_member set password = ? , statusPw=? where id_member=?`,[hash,id_member])
+        await db.query(`update tb_member set password = ? , statusPw='y' where id_member=?`,[hash,id_member])
         res.json({tempPw,message:"reset success"})
     } catch (error) {
         console.error("Error update",error);
@@ -58,7 +61,7 @@ router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุค�
 
 router.delete('/delete/:id_member',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_member} = req.body
+        const {id_member} = req.params
         const [rows] = await db.query(`delete from tb_member where id_member=?`,[id_member])
         res.json({rows,message:"delete success"})
         
@@ -70,7 +73,7 @@ router.delete('/delete/:id_member',verifyToken,requireRole('ฝ่ายบุ�
 
 router.get('/pick/:id_member',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_member} = req.body
+        const {id_member} = req.params
         const [rows] = await db.query(`select id_member,fname,lname,email,username from tb_member where id_member=?`,[id_member])
         res.json(rows[0])
         

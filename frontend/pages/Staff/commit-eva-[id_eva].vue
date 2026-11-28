@@ -6,13 +6,13 @@
                     <page-header title="เพิ่มกรรมการประเมิน" subtitle="จับคู่กรรมการทั้ง 3 คนกับแบบประเมิน" icon="mdi-account-group"></page-header>
                     <v-card rounded="xl" elevation="3" class="mb-3">
                         <v-list class="ps-6" bg-color="transparent">
-                            <v-list-item title="ผู้รับการประเมิน" :subtitle="`ชื่อ-สกุล:${header.fname} ${header.lname} รอบการประเมินที่: ${header.round_sys} / ปี: ${header.year_sys}`" prepend-icon="mdi-accout-school" class="text-black px-0"></v-list-item>
+                            <v-list-item title="ผู้รับการประเมิน" :subtitle="`ชื่อ-สกุล:${header.fname} ${header.lname} รอบการประเมินที่: ${header.round_sys} / ปี: ${header.year_sys}`" prepend-icon="mdi-account-school" class="text-black px-0"></v-list-item>
                         </v-list>
                     </v-card>
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="d-flex align-center">
-                                <v-avatar color="#647687" class="mx-3" icon="'mdi-plus'"></v-avatar>
+                                <v-avatar color="#647687" class="ma-3" icon="mdi-plus"></v-avatar>
                                 <div class="text-center font-weight-bold text-title-large">เพิ่มกรรมการ</div>
                             </div>
                         </v-card-title>
@@ -40,7 +40,7 @@
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-account-star" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">กรรมการประเมิน</span>
+                            <v-icon icon="mdi-account-star" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">กรรมการประเมิน</span>
                         </div>
                         <v-table hover>
                             <thead>
@@ -73,7 +73,6 @@
 
 <script setup lang="ts">
 import axios from 'axios'
-import { P } from 'vue-router/dist/index-IHOZ_27k.js'
 import { api, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 

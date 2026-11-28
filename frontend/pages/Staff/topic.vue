@@ -7,7 +7,7 @@
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="d-flex align-center">
-                                <v-avatar color="#647687" class="mx-3" :icon="form.id_topic ? 'mdi-pencil':'mdi-plus'"></v-avatar>
+                                <v-avatar color="#647687" class="ma-3" :icon="form.id_topic ? 'mdi-pencil':'mdi-plus'"></v-avatar>
                                 <div class="text-center font-weight-bold text-title-large">{{ form.id_topic ? 'แก้ไขข้อมูลหัวข้อการประเมิน':'เพิ่มข้อมูลหัวข้อการประเมิน' }}</div>
                             </div>
                         </v-card-title>
@@ -32,7 +32,7 @@
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-format-list-bulleted" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">หัวข้อการประเมิน</span>
+                            <v-icon icon="mdi-format-list-bulleted" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">หัวข้อการประเมิน</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>
@@ -77,12 +77,12 @@ const dataResult = ref([])
 const search = ref('')
 const form = ref({
     id_topic:null,
-    name_doc:''
+    name_topic:''
 })
 const reset = ()=>{
     form.value = {
         id_topic:null,
-        name_doc:''
+        name_topic:''
     }
 }
 
@@ -91,7 +91,7 @@ const emailRegex = /^[^\s]+@[^\s]+\.[^\s]{2,}$/i
 function validate(){
     const f = form.value
     error.value = {}
-    if(!f.name_doc.trim())error.value.name_doc = 'กรุณากรอกชื่อหัวข้อการประเมิน'
+    if(!f.name_topic.trim())error.value.name_topic = 'กรุณากรอกชื่อหัวข้อการประเมิน'
 
     return Object.keys(error.value).length === 0
 }

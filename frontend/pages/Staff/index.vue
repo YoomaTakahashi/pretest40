@@ -55,7 +55,7 @@
                         <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                         <td class="text-center">รอบการประเมินที่:{{ items.round_sys }} / ปี:{{ items.year_sys }}</td>
                         <td class="text-center">{{ formatDate(items.day_eva) }}</td>
-                        <td class="text-center"><v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn></td>
+                        <td class="text-center"><v-btn class="ma-2" :prepend-icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn></td>
                         <!-- <td class="text-center">
                             <center>
                                 <v-btn class="ma-2" rounded="circle" icon="mdi-magnify" @click="go(items.id_eva)" size="small" color="info" variant="tonal"></v-btn>
@@ -91,7 +91,7 @@ const  status:any = {
     3: {text:'ประเมินสำเร็จ',color:'success'},
 }
 const fetch = async()=>{
-    const token = localStorage.getItemt('token')
+    const token = localStorage.getItem('token')
     try {
         const res = await axios.get(`${api}/dash/staff`,{headers:{Authorization:`Bearer ${token}`}})
         box.value = res.data.box

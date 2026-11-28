@@ -6,12 +6,12 @@
                     <page-header title="สถานะการประเมินของกรรมการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของกรรมการประเมิน" icon="mdi-progress-check"></page-header>
                     <v-card rounded="xl" elevation="3" class="mb-3">
                         <v-list class="ps-6" bg-color="transparent">
-                            <v-list-item title="ผู้รับการประเมิน" :subtitle="`ชื่อ-สกุล:${header.fname} ${header.lname} รอบการประเมินที่: ${header.round_sys} / ปี: ${header.year_sys}`" prepend-icon="mdi-accout-school" class="text-black px-0"></v-list-item>
+                            <v-list-item title="ผู้รับการประเมิน" :subtitle="`ชื่อ-สกุล:${header.fname} ${header.lname} รอบการประเมินที่: ${header.round_sys} / ปี: ${header.year_sys}`" prepend-icon="mdi-account-school" class="text-black px-0"></v-list-item>
                         </v-list>
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-progress-check" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">สถานะการประเมินของกรรมการประเมิน</span>
+                            <v-icon icon="mdi-progress-check" class="ma-3"></v-icon><span class="text-title-large font-weight-bold">สถานะการประเมินของกรรมการประเมิน</span>
                         </div>
                         <v-table hover>
                             <thead>
@@ -27,7 +27,7 @@
                                     <td class="text-center">{{ index+1 }}</td>
                                     <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                     <td class="text-center">{{ items.level_commit }}</td>
-                                    <td class="text-center"><v-btn class="ma-2" :icon="icon(items.status_commit)" size="small" :color="bg(items.status_commit)" variant="tonal">{{ items.status_commit === 'y' ? 'ประเมินสำเร็จ':'รอการประเมิน' }}</v-btn></td>
+                                    <td class="text-center"><v-btn class="ma-2" :prepend-icon="icon(items.status_commit)" size="small" :color="bg(items.status_commit)" variant="tonal">{{ items.status_commit === 'y' ? 'ประเมินสำเร็จ':'รอการประเมิน' }}</v-btn></td>
                                 </tr>
                                 <tr>
                                     <td class="text-center text-body-medium text-medium-emphasis" colspan="12" v-if="result.length === 0">ไม่พบข้อมูล</td>
