@@ -26,7 +26,7 @@
                                     <td class="text-center">รอบที่ : {{ items.round_sys }} ปี {{ items.year_sys }}</td>
                                     <td class="text-center">
                                         <!-- <v-btn variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-pen">ดำเนินการประเมิน</v-btn> -->
-                                         <v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
+                                         <v-btn class="ma-2" :prepend-icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
                                     </td>
                                     <td class="text-center">
                                         <v-btn variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-eye">ตรวจสอบ</v-btn>
