@@ -5,9 +5,9 @@
 
         <v-form @submit.prevent="saveMember">
             <v-card rounded="xl" elevation="4" class="pa-3">
-                <v-text-field label="รหัสผ่านเดิม" v-model="form.oldPw" :error-messages="error.oldPw"  variant="outlined" prepend-inner-icon="mdi-lock-outline" :append-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
-                <v-text-field label="รหัสผ่านใหม่ (6 ตัวอักขระอักษะ)" v-model="form.newPw" :error-messages="error.newPw"  variant="outlined" prepend-inner-icon="mdi-lock" :append-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
-                <v-text-field label="รหัสผ่าน" v-model="confirm" :error-messages="error.confirm" variant="outlined" prepend-inner-icon="mdi-lock-check" :append-icon="show3 ? 'mdi-eye':'mdi-eye-off'" :type="show3 ? 'text':'password'" @click:append-inner="show3 = !show3"></v-text-field>
+                <v-text-field label="รหัสผ่านเดิม" v-model="form.oldPw" :error-messages="error.oldPw"  variant="outlined" prepend-inner-icon="mdi-lock-outline" :append-inner-icon="show ? 'mdi-eye':'mdi-eye-off'" :type="show ? 'text':'password'" @click:append-inner="show = !show"></v-text-field>
+                <v-text-field label="รหัสผ่านใหม่ (6 ตัวอักขระอักษะ)" v-model="form.newPw" :error-messages="error.newPw"  variant="outlined" prepend-inner-icon="mdi-lock" :append-inner-icon="show2 ? 'mdi-eye':'mdi-eye-off'" :type="show2 ? 'text':'password'" @click:append-inner="show2 = !show2"></v-text-field>
+                <v-text-field label="รหัสผ่าน" v-model="confirm" :error-messages="error.confirm" variant="outlined" prepend-inner-icon="mdi-lock-check" :append-inner-icon="show3 ? 'mdi-eye':'mdi-eye-off'" :type="show3 ? 'text':'password'" @click:append-inner="show3 = !show3"></v-text-field>
                 <v-btn block prepend-icon="mdi-content-save" color="#7d0c14" type="submit">เปลี่ยนรหัสผ่าน</v-btn>
             </v-card>
         </v-form>
