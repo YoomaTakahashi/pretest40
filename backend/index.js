@@ -26,6 +26,9 @@ app.use('/api/profile',profile)
 const dash = require('./routes/dash')
 app.use('/api/dash',dash)
 
+const docnoe = require('./routes/docnoe')
+app.use('/api/docnoe',docnoe)
+
 //---------------------------------------------------------staff api---------------------------------------------------------------------\\
 
 const member = require('./routes/Staff/member')
@@ -70,9 +73,23 @@ app.use('/api/Eva/score_member',score_member)
 const score_commit = require('./routes/Eva/score_commit')
 app.use('/api/Eva/score_commit',score_commit)
 
+const table = require('./routes/Eva/table')
+app.use('/api/Eva/table',table)
+
+const edit_eva = require('./routes/Eva/edit_eva')
+app.use('/api/Eva/edit_eva',edit_eva)
+
+
+
 
 
 //---------------------------------------------------------commit api---------------------------------------------------------------------\\
+
+const show = require('./routes/Commit/show')
+app.use('/api/Commit/show',show)
+
+const save = require('./routes/Commit/save')
+app.use('/api/Commit/save',save)
 
 
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))

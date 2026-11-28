@@ -34,12 +34,18 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
+                    <tr v-for="(items,index) in result" :key="result.id_sys">
+                        <td class="text-center">{{ 1 }}</td>
+                        <td class="text-center">{{ items.fname }} - {{ items.lname }}</td>
+                        <td class="text-center">{{ items.round_sys }}</td>
+                        <td class="text-center">
+                            <v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
+
+                        </td>
+                        <td class="text-center">{{ items.year_sys }}</td>
+                    </tr>
+                    <tr v-if="result.length === 0">
+                        <td colspan="12" class="text-center">ยังไม่มีรอบการประเมิน</td>
                     </tr>
                 </tbody>
             </v-table>
@@ -53,20 +59,20 @@ import { eva,api } from '~/API/base';
 
 const box = ref<any>([])
 const result =ref<any>([])
-
 const cards = [
-    {color: ' blue',icon:'mdi-file-document'},
-    {color: ' success',icon:'mdi-check-circle'},
-    {color: ' error',icon:'mdi-clock-alert'},
+    { color: 'blue', icon: 'mdi-file-document-multiple' },
+    { color: 'success', icon: 'mdi-check-circle' },
+    { color: 'error', icon: 'mdi-clock-alert' },
 ]
 
-const  status:any = {
-    1: {text:'รอการประเมินตนเอง',color:'error'},
-    2: {text:'รอกรรมการประเมิน',color:'warning'},
-    3: {text:'ประเมินสำเร็จ',color:'success'},
+// สถานะการประเมิน 1, 2, 3
+const status: any = {
+    1: { text: 'รอการประเมินตนเอง', color: 'error' },
+    2: { text: 'รอกรรมการประเมิน', color: 'warning' },
+    3: { text: 'ประเมินสำเร็จ', color: 'success' },
 }
 const fetch = async()=>{
-    const token = localStorage.getItemt('token')
+    const token = localStorage.getItem('token')
     try {
         const res = await axios.get(`${api}/dash/eva`,{headers:{Authorization:`Bearer ${token}`}})
         box.value = res.data.box
@@ -75,6 +81,18 @@ const fetch = async()=>{
     } catch (error) {
         console.error('ERror get',error)
     }
+}
+
+const bg = (status:any)=>{
+    if(status === 1)return 'error'
+    if(status === 2)return 'warning'
+    if(status === 3)return 'success'
+}
+
+const icon = (status:any)=>{
+    if(status === 1)return 'mdi-close'
+    if(status === 2)return 'mdi-clock-alert'
+    if(status === 3)return 'mdi-check-circle'
 }
 onMounted(fetch)
 </script>
