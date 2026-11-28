@@ -26,6 +26,7 @@
                                     <td class="text-center">รอบที่ : {{ items.round_sys }} ปี {{ items.year_sys }}</td>
                                     <td class="text-center">
                                         <!-- <v-btn variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-pen">ดำเนินการประเมิน</v-btn> -->
+                                         <v-btn class="ma-2" :icon="icon(items.status_eva)" size="small" :color="bg(items.status_eva)" variant="tonal">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
                                     </td>
                                     <td class="text-center">
                                         <v-btn variant="outlined" @click="go(items.id_eva)" size="small" color="info" prepend-icon="mdi-eye">ตรวจสอบ</v-btn>
@@ -59,6 +60,7 @@ const fetch = async()=>{
     }
 }
 
+
 const result = ref([])
 
 
@@ -71,7 +73,17 @@ const go = (id_eva:number) =>{
     navigateTo({path:`/Committee/Score_member/${id_eva}`})
 }
 
+const bg = (status:any)=>{
+    if(status === 1)return 'error'
+    if(status === 2)return 'warning'
+    if(status === 3)return 'success'
+}
 
+const icon = (status:any)=>{
+    if(status === 1)return 'mdi-close'
+    if(status === 2)return 'mdi-clock-alert'
+    if(status === 3)return 'mdi-check-circle'
+}
 
 onMounted(fetch)
 </script>
