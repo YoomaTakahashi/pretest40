@@ -60,6 +60,19 @@
                                     <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
+                            <tbody>
+                                <tr v-for="(items,index) in result" :key="items.id_member">
+                                    <td class="text-center">{{ index+1 }}</td>
+                                    <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
+                                    <td class="text-center">{{ items.email }}</td>
+                                    <td class="text-center">{{ items.username }}</td>
+                                    <td class="text-center">
+                                        <center>
+                                            <v-btn class="ma-2" icon="mdi-lock-reset" @click="rePw(items)" color="info" variant="tonal" ></v-btn>
+                                        </center>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </v-table>
                     </v-card>
                 </v-col>
