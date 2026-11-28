@@ -13,6 +13,10 @@ app.use(express.json())
 app.use(fileUp())
 app.use('/uploads',express.static(path.join(__dirname,'./uploads')))
 
+//------------------------------------------------------------------Global Api ---------------------------------------------------------------------------\\
+const auth = require('./routes/auth')
+app.use('/api/auth',auth)
+
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))
 app.listen(3001,()=>{
 
