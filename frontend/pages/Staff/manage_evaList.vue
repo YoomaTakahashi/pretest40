@@ -68,9 +68,14 @@
                                     <td class="text-center">{{ items.username }}</td>
                                     <td class="text-center">
                                         <center>
-                                            <v-btn class="ma-2" icon="mdi-lock-reset" @click="rePw(items)" color="info" variant="tonal" ></v-btn>
+                                            <v-btn class="ma-2" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
+                                            <v-btn class="ma-2" icon="mdi-pencil" @click="edit(items.id_member)" size="small" color="warning" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_member)" size="small" color="delete" variant="tonal"></v-btn>
                                         </center>
                                     </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center text-body-medium text-medium-emphasis" colspan="12" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                 </tr>
                             </tbody>
                         </v-table>
@@ -83,7 +88,7 @@
 
 <script setup lang="ts">
 import axios from 'axios'
-import { api } from '~/API/base'
+import { api, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
 definePageMeta({
@@ -92,10 +97,11 @@ definePageMeta({
 const error = ref<Record<string,string>>({})
 const pic_user = ref<File | null>(null)
 const show = ref(false)
-const show2 = ref(false)
-const typeR = ['ฝ่ายบุคลากร','ผู้รับการประเมินผล','กรรมการประเมิน']
-const conP = ref('')
+const dataResult = ref([])
+const typeR = ['ผู้รับการประเมินผล']
+const search = ref('')
 const form = ref({
+    id_member:null,
     fname:'',
     lname:'',
     email:'',
@@ -103,6 +109,18 @@ const form = ref({
     password:'',
     role:''
 })
+const reset = ()=>{
+    form.value = {
+        id_member:null,
+        fname:'',
+        lname:'',
+        email:'',
+        username:'',
+        password:'',
+        role:''
+    }
+}
+
 const emailRegex = /^[^\s]+@[^\s]+\.[^\s]{2,}$/i
 
 function validate(){
@@ -118,29 +136,105 @@ function validate(){
     if(!f.username.trim())error.value.username = 'กรุณากรอกชื่อผู้ใช้งาน'
     else if(f.username.trim().length < 4)error.value.username = 'ชื่อผู้ใช้งานต้องยาวอย่างน้อย 4 ตัวอักษร'
 
-    if(!f.password.trim())error.value.password = 'กรุณากรอกรหัสผ่าน'
-    else if(f.password.trim().length < 6)error.value.password = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
-
-    if(!conP.value.trim())error.value.conP = 'กรุณายืนยันรหัสผ่าน'
-    else if(f.password.trim() !== conP.value.trim())error.value.conP = 'รหัสผ่านไม่ตรงกัน'
+    if(!f.password){
+        return Object.keys(error.value).length === 0
+    }else{
+        if(!f.password)error.value.password = 'กรุณากรอกรหัสผ่าน'
+        else if(f.password.length < 6)error.value.password = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
+    }
 
     return Object.keys(error.value).length === 0
 }
 
+const token = import.meta.client ? localStorage.getItem('token'):null
+
 const saveMember = async()=>{
     if(!validate())return
-    const formdata = new FormData
-    formdata.append('pic_user',pic_user.value!)
-    formdata.append('form',JSON.stringify(form.value))
+    const f = form.value
+    const payload = {
+        fname:f.fname,
+        lname:f.lname,
+        email:f.email,
+        username:f.username,
+        password:f.password,
+        role:f.role,
+        ...(f.password ? {password:f.password}:null)
+    }
     try {
-        await axios.post(`${api}/auth/regis`,formdata)
+        f.id_member
+        ? await axios.put(`${staff}/member/update/${f.id_member}`,payload,{headers:{Authorization:`Bearer ${token}`}})
+        : await axios.post(`${staff}/member/save`,{...payload,password:f.password},{headers:{Authorization:`Bearer ${token}`}})
+        
         alert('ดำเนินการสำเร็จ')
-        navigateTo('/',{replace:true})
+        await fetch()
+        await reset()
     } catch (error) {
-        console.error("Error regis",error);
+        console.error("Error save",error);
         
     }
 }
+
+const fetch = async()=>{
+    try {
+        const res = await axios.get(`${staff}/member/showE`,{headers:{Authorization:`Bearer ${token}`}})
+        dataResult.value = res.data
+    } catch (error) {
+        console.error("error get",error);
+    }
+}
+
+const result = computed(()=>{
+    if(!search.value)return dataResult.value
+    const s = search.value.toLowerCase()
+    return dataResult.value.filter((item:any)=>{
+        return(
+            item.username.toLowerCase().includes(s)
+        )
+    })
+})
+
+const rePw = async(items:any)=>{
+
+    if(!confirm(`ต้องการรีเซ็ตรหัสผ่านของ ${items.fname} ${items.lname} ใช่หรือไม่`))return
+    try {
+        
+        const res = await axios.put(`${staff}/member/resetPw/${items.id_member}`,{},{headers:{Authorization:`Bearer ${token}`}})
+        alert(`รีเซ็ตรหัสผ่านของ ${items.fname} ${items.lname} รหัสผ่านชั่วคราวคือ ${res.data.tempPw}`)
+
+    } catch (error) {
+        console.error("Error reset",error);
+    }
+
+}
+
+const edit = async(id_member:number)=>{
+
+    try {
+        
+        const res = await axios.get(`${staff}/member/pick/${id_member}`,{headers:{Authorization:`Bearer ${token}`}})
+        form.value = res.data
+
+    } catch (error) {
+        console.error("Error reset",error);
+    }
+
+}
+
+const del = async(id_member:number)=>{
+    if(!confirm('ต้องการลบข้อมูลชุดนี้ใช่หรือไม่'))return
+    try {
+        
+        await axios.delete(`${staff}/member/delete/${id_member}`,{headers:{Authorization:`Bearer ${token}`}})
+        await reset()
+        await fetch()
+
+    } catch (error) {
+        console.error("Error reset",error);
+    }
+
+}
+
+onMounted(fetch)
 </script>
 
 <style scoped>
