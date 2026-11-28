@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql
--- Generation Time: Nov 28, 2026 at 02:33 AM
+-- Generation Time: Nov 28, 2026 at 04:00 AM
 -- Server version: 26.10.0
 -- PHP Version: 8.3.37
 
@@ -91,7 +91,7 @@ CREATE TABLE `tb_evadetail` (
 CREATE TABLE `tb_indicate` (
   `id_indicate` int NOT NULL,
   `id_topic` int NOT NULL,
-  `name_topic` varchar(100) NOT NULL,
+  `name_indicate` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `detail_indicate` text,
   `point_indicate` int NOT NULL,
   `check_indicate` varchar(1) NOT NULL
@@ -138,7 +138,7 @@ CREATE TABLE `tb_system` (
 
 CREATE TABLE `tb_topic` (
   `id_topic` int NOT NULL,
-  `name_topic` int NOT NULL
+  `name_topic` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
