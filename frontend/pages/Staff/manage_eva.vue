@@ -60,6 +60,7 @@
                                     <th class="text-center">ชื่อ-สกุล</th>
                                     <th class="text-center">อีเมล</th>
                                     <th class="text-center">ชื่อผู้ใช้งาน</th>
+                                    <th class="text-center">สถานะการเปลี่ยนรหัสผ่าน</th>
                                     <th class="text-center">จัดการ</th>
                                 </tr>
                             </thead>
@@ -69,6 +70,7 @@
                                     <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                     <td class="text-center">{{ items.email }}</td>
                                     <td class="text-center">{{ items.username }}</td>
+                                    <td class="text-center"><v-btn class="ma-2" :prepend-icon="icon(items.statusPw)" size="small" :color="bg(items.statusPw)" variant="tonal">{{ items.statusPw === 'y' ? 'เปลี่ยนรหัสสำเร็จ':'รอการเปลี่ยนรหัส' }}</v-btn></td>
                                     <td class="text-center">
                                         <center>
                                             <v-btn class="ma-2" rounded="circle" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
@@ -235,6 +237,17 @@ const del = async(id_member:number)=>{
         console.error("Error reset",error);
     }
 
+}
+
+
+const bg = (status)=>{
+    if(status === 'n')return 'error'
+    if(status === 'y')return 'success'
+}
+
+const icon = (status)=>{
+    if(status === 'n')return 'mdi-close'
+    if(status === 'y')return 'mdi-check-circle'
 }
 
 onMounted(fetch)
