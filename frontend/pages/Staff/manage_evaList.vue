@@ -3,11 +3,11 @@
         <v-container>
             <v-row justify="center" align="center">
                 <v-col cols="12" md="12">
-                    <page-header title="จัดการผู้รับการประเมิน" subtitle="จัดการข้อมูลผู้รับการประเมิน" icon="mdi-account-school"></page-header>
+                    <page-header title="จัดการผู้รับการประเมิน" subtitle="จัดการข้อมูลผู้รับการประเมิน" icon="mdi-account-star"></page-header>
                     <v-card rounded="xl" elevation="3">
                         <v-card-title>
                             <div class="d-flex align-center">
-                                <v-avatar color="#647687" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'"></v-avatar>
+                                <v-avatar color="#647687" class="mx-3" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'"></v-avatar>
                                 <div class="text-center font-weight-bold text-title-large">{{ form.id_member ? 'แก้ไขข้อมูลผู้รับการประเมินผล':'เพิ่มข้อมูลผู้รับการประเมินผล' }}</div>
                             </div>
                         </v-card-title>
@@ -47,7 +47,7 @@
                     </v-card>
                     <v-card class="mt-3" rounded="xl" elevation="3">
                         <div class="d-flex align-center">
-                            <v-icon icon="mdi-account-school" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
+                            <v-icon icon="mdi-account-star" class="mx-3"></v-icon><span class="text-title-large font-weight-bold">ผู้รับการประเมินผล</span>
                         </div>
                         <v-text-field label="ค้นหา" v-model="search" variant="outlined" rounded="lg" class="ma-3"></v-text-field>
                         <v-table hover>
@@ -70,7 +70,7 @@
                                         <center>
                                             <v-btn class="ma-2" icon="mdi-lock-reset" @click="rePw(items)" size="small" color="info" variant="tonal" ></v-btn>
                                             <v-btn class="ma-2" icon="mdi-pencil" @click="edit(items.id_member)" size="small" color="warning" variant="tonal"></v-btn>
-                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_member)" size="small" color="delete" variant="tonal"></v-btn>
+                                            <v-btn class="ma-2" icon="mdi-delete" @click="del(items.id_member)" size="small" color="error" variant="tonal"></v-btn>
                                         </center>
                                     </td>
                                 </tr>
@@ -91,9 +91,6 @@ import axios from 'axios'
 import { api, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
-definePageMeta({
-    layout:false
-})
 const error = ref<Record<string,string>>({})
 const pic_user = ref<File | null>(null)
 const show = ref(false)
