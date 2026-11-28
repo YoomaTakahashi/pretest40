@@ -47,7 +47,7 @@
                                         <tr>
                                             <td class="text-center">{{ 1 }}</td>
                                             <td class="text-center">{{ result.signature }}</td>
-                                            <td class="text-center"></td>
+                                            <!-- <td class="text-center"></td> -->
                                             <td class="text-center">
                                                 <center>
                                                     <v-btn class="ma-2" rounded="circle" icon="mdi-eye" @click="view(result.signture)" size="small" color="info" variant="tonal"></v-btn>
@@ -136,8 +136,8 @@ const del = async()=>{
 
 
 
-const view = (filename:string)=>{
-    const url = new URL(`/uploads/signature/${filename}`,api).href
+const view = (file:string)=>{
+    const url = new URL(`/uploads/signature/${file}`,api).href
     window.open(url,'_blank')
 }
 
